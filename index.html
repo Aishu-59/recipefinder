@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input, button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #fff;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .recipe-title {
+            font-weight: bold;
+        }
+        .recipe-description {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Recipe Finder</h1>
+    <form id="recipeForm">
+        <input type="text" id="ingredients" placeholder="Enter ingredients (comma-separated, e.g., tomato,onion,garlic)" required>
+        <button type="submit">Find Recipes</button>
+    </form>
+    <ul id="recipeList"></ul>
+
+    <script>
+        document.getElementById('recipeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const ingredients = document.getElementById('ingredients').value;
+                .then(response => response.json())
+                .then(data => {
+                    const recipeList = document.getElementById('recipeList');
+                    recipeList.innerHTML = '';
+                    data.forEach(recipe => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <div class="recipe-title">${recipe.title}</div>
+                            <div class="recipe-description">${recipe.description}</div>
+                        `;
+                        recipeList.appendChild(li);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching recipes:', error);
+                    alert('Error fetching recipes. Make sure the backend is running.');
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "recipefinder",
+  "version": "1.0.0",
+  "description": "A simple recipe finder app with Java backend and static HTML frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "start index.html"
+  },
+  "keywords": ["recipe", "finder", "java", "html"],
+  "author": "",
+  "license": "ISC"
+}
